@@ -1,16 +1,18 @@
 # Development and verification
 
 This repository is a pre-application technical starter, not a completed
-inventory event ledger. The current public surface consists of one pure
-function, `checked_balance(current, delta)`.
+inventory event ledger. The current public surface consists of two pure
+functions: `check_movement(current, delta)` returns a typed result and
+`checked_balance(current, delta)` returns an optional balance.
 
 ## Numerical contract
 
 - The opening balance is a non-negative signed 64-bit integer.
 - The signed movement is measured in the same indivisible unit.
 - A valid result is non-negative and fits in a signed 64-bit integer.
-- Invalid negative opening balances, insufficient stock and arithmetic
-  overflow return `None`; they do not clamp or wrap.
+- The typed API reports `InvalidOpeningBalance`, `InsufficientStock` or
+  `QuantityOverflow` distinctly; no result clamps or wraps. The optional
+  compatibility API maps each error to `None`.
 - The function does not mutate state, parse records or persist inventory.
 
 Floating point quantities and unit conversions are intentionally absent.
