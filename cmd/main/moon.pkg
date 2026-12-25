@@ -1,0 +1,5 @@
+import {
+  "stevenbobo23/stock_event_ledger" @ledger,
+}
+
+pkgtype(kind: "executable")
